@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shape Explorers</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3.5 9v6h4l5.5 4.5v-15L7.5 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3.5 9v6h4l5.5 4.5v-15L7.5 9z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5L12 3.5l9 8M5.5 10v10.5h4.5V15h4v5.5h4.5V10" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M9.2 9.3a2.9 2.9 0 115 2c-1.2.9-2.2 1.4-2.2 2.9" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.7 6.8-.8z" fill="currentColor" stroke="#2b2d6e" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.4-5.7M20 3.5V9h-5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7 12.5l3.3 3.3L17 9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3h10v6.5a5 5 0 01-10 0z" fill="currentColor" stroke="#2b2d6e" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 5H3.5c0 3 1.3 4.5 3.7 5M17 5h3.5c0 3-1.3 4.5-3.7 5M12 14.5V18M8 21h8M9.5 18h5" fill="none" stroke="#2b2d6e" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4.5" fill="none" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><circle cx="8.5" cy="8.5" r="1.6"/><circle cx="15.5" cy="8.5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8.5" cy="15.5" r="1.6"/><circle cx="15.5" cy="15.5" r="1.6"/></g></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 3.5h12.5A1.5 1.5 0 0119 5v14.5H6.5A1.5 1.5 0 015 18zM5 18a1.5 1.5 0 011.5-1.5H19M9 7.5h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ball" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 8l3.8 2.8-1.4 4.4H9.6l-1.4-4.4zM12 8V2.6M15.8 10.8l5.4-1.7M14.4 15.2l3.3 4.4M9.6 15.2l-3.3 4.4M8.2 10.8L2.8 9.1"/></g></symbol>
+  <symbol id="i-can" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g></symbol>
+  <symbol id="i-icecream" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M7.5 11.5L12 22l4.5-10.5M9.5 15.5l3 3"/><circle cx="12" cy="8" r="5.5"/></g></symbol>
+  <symbol id="i-pyramid" viewBox="0 0 24 24"><path d="M12 3l9.5 16.5h-19zM12 3v16.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+ </defs>
+</svg>
+
+<div class="deco d1"></div><div class="deco d2"></div><div class="deco d3"></div><div class="deco d4"></div>
+<button class="icon snd" id="snd" aria-pressed="true" aria-label="Sound on or off"><svg class="ic"><use href="#i-sound"/></svg></button>
+
+<section class="screen" id="home">
+  <h1 class="title" aria-label="Shape Explorers">
+    <span class="w"><i>S</i><i>h</i><i>a</i><i>p</i><i>e</i></span>
+    <span class="w"><i>E</i><i>x</i><i>p</i><i>l</i><i>o</i><i>r</i><i>e</i><i>r</i><i>s</i></span>
+  </h1>
+  <p class="sub">Learn 3D shapes and have fun!</p>
+  <div class="stage hero" id="homeStage"></div>
+  <div class="btns">
+    <button class="big green" id="startBtn"><svg class="ic"><use href="#i-play"/></svg> Start Game</button>
+    <button class="big blue" id="howBtn"><svg class="ic"><use href="#i-help"/></svg> Instructions</button>
+  </div>
+</section>
+
+<section class="screen" id="learn" hidden>
+  <div class="bar"><button class="icon" data-go="home" aria-label="Home"><svg class="ic"><use href="#i-home"/></svg></button><h2>Learn the Shapes</h2><button class="pill" id="toQuiz">Quiz <svg class="ic"><use href="#i-arrow"/></svg></button></div>
+  <div class="split">
+    <div class="stage" id="learnStage" role="img" tabindex="0" aria-label="3D shape. Drag it, or use the arrow keys to turn it."><div class="hint">Tap the shape or drag it!</div></div>
+    <div class="panel">
+      <h3 class="name" id="nm">Cube</h3>
+      <div class="facts">
+        <div class="fact"><b id="fF"></b><small>Faces</small></div>
+        <div class="fact"><b id="fE"></b><small>Edges</small></div>
+        <div class="fact"><b id="fV"></b><small>Corners</small></div>
+      </div>
+      <div class="real"><div class="ico" id="ico"></div><span id="rl"></span></div>
+      <button class="big orange" id="hear"><svg class="ic"><use href="#i-sound"/></svg> Hear it</button>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="quiz" hidden>
+  <div class="bar"><button class="icon" data-go="home" aria-label="Home"><svg class="ic"><use href="#i-home"/></svg></button>
+    <div class="prog" id="prog" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="pbar"></i></div>
+    <span class="score"><svg class="ic gold"><use href="#i-star"/></svg> <b id="sc">0</b></span></div>
+  <div class="split">
+    <div class="stage" id="quizStage" role="img" tabindex="0" aria-label="3D shape to name. Use the arrow keys to turn it."></div>
+    <div class="panel">
+      <h3 class="q">Question <span id="qn">1</span> of 10<br><small>What shape is this?</small></h3>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+      <button class="big green" id="nx" hidden>Next</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen center" id="result" hidden>
+  <svg class="ic trophy"><use href="#i-trophy"/></svg>
+  <h2 class="title small" id="rTitle">Great job!</h2>
+  <div class="stars" id="stars"></div>
+  <div class="total"><b id="rScore">0</b> / 10</div>
+  <p class="sub" id="rMsg"></p>
+  <div class="btns">
+    <button class="big green" id="again"><svg class="ic"><use href="#i-replay"/></svg> Play Again</button>
+    <button class="big blue" data-go="home"><svg class="ic"><use href="#i-home"/></svg> Home</button>
+  </div>
+</section>
+
+<dialog id="dlg">
+  <h2>How to play</h2>
+  <ol>
+    <li>Tap <b>Start Game</b> to meet the shapes.</li>
+    <li>Tap a shape or drag it to spin it. Press <b>Hear it</b> to listen to its name.</li>
+    <li>Take the quiz and pick the right name for each shape.</li>
+    <li>Win stars for right answers. Try to get 3 stars!</li>
+  </ol>
+  <button class="big green" id="closeDlg">Got it!</button>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
